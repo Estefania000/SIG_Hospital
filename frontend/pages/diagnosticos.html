@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnósticos - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="medicos.html">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html">Consultas</a></li>
+                <li><a href="diagnosticos.html" class="active">Diagnósticos</a></li>
+                <li><a href="tratamientos.html">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Gestión de Diagnósticos</h1>
+                <p class="subtitle">Registro de enfermedades y diagnósticos médicos</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Diagnósticos</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-success" onclick="nuevoDiagnostico()">Nuevo Diagnóstico</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Enfermedad</th>
+                                <th>Gravedad</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaDiagnosticos">
+                            <tr><td colspan="6" style="text-align:center; padding: 2rem;">Cargando diagnósticos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Diagnóstico -->
+    <div id="modalDiagnostico" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Diagnóstico</h3>
+                <button class="modal-close" onclick="cerrarModal('modalDiagnostico')">&times;</button>
+            </div>
+            <form id="formDiagnostico" onsubmit="event.preventDefault(); guardarDiagnostico();">
+                <input type="hidden" id="diagnosticoId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paciente_id_diagnostico">Paciente *</label>
+                        <select id="paciente_id_diagnostico" required>
+                            <option value="">Seleccionar paciente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="medico_id_diagnostico">Médico *</label>
+                        <select id="medico_id_diagnostico" required>
+                            <option value="">Seleccionar médico...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="enfermedad">Enfermedad *</label>
+                    <input type="text" id="enfermedad" required placeholder="Ej: Diabetes Tipo 2">
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcion_diagnostico">Descripción</label>
+                    <textarea id="descripcion_diagnostico" rows="2" placeholder="Detalles del diagnóstico..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gravedad">Gravedad</label>
+                        <select id="gravedad">
+                            <option value="Leve">Leve</option>
+                            <option value="Moderado">Moderado</option>
+                            <option value="Grave">Grave</option>
+                            <option value="Crítico">Crítico</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_diagnostico">Fecha *</label>
+                        <input type="date" id="fecha_diagnostico" required>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="cerrarModal('modalDiagnostico')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

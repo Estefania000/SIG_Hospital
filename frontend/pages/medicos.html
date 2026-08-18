@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médicos - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="medicos.html" class="active">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html">Consultas</a></li>
+                <li><a href="diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="tratamientos.html">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Gestión de Médicos</h1>
+                <p class="subtitle">Registro y administración del personal médico</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Médicos</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-success" onclick="nuevoMedico()">Nuevo Médico</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Especialidad</th>
+                                <th>Cédula</th>
+                                <th>Email</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaMedicos">
+                            <tr><td colspan="5" style="text-align:center; padding: 2rem;">Cargando médicos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Médico -->
+    <div id="modalMedico" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Médico</h3>
+                <button class="modal-close" onclick="cerrarModal('modalMedico')">&times;</button>
+            </div>
+            <form id="formMedico" onsubmit="event.preventDefault(); guardarMedico();">
+                <input type="hidden" id="medicoId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre_medico">Nombre *</label>
+                        <input type="text" id="nombre_medico" placeholder="Ej: Carlos" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos_medico">Apellidos</label>
+                        <input type="text" id="apellidos_medico" placeholder="Ej: Méndez">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="especialidad">Especialidad *</label>
+                        <input type="text" id="especialidad" placeholder="Ej: Cardiología" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cedula">Cédula Profesional *</label>
+                        <input type="text" id="cedula" placeholder="Ej: 12345678" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email_medico">Email</label>
+                        <input type="email" id="email_medico" placeholder="medico@hospital.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono_medico">Teléfono</label>
+                        <input type="tel" id="telefono_medico" placeholder="555-6789">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="horario_atencion">Horario de Atención</label>
+                        <input type="text" id="horario_atencion" placeholder="Ej: 8:00 - 14:00">
+                    </div>
+                    <div class="form-group">
+                        <label for="consultorio">Consultorio</label>
+                        <input type="text" id="consultorio" placeholder="Ej: 301">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="cerrarModal('modalMedico')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

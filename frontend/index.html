@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIG-Hospital | Sistema Integral de Gestión Hospitalaria</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="pages/pacientes.html">Pacientes</a></li>
+                <li><a href="pages/medicos.html">Médicos</a></li>
+                <li><a href="pages/citas.html">Citas</a></li>
+                <li><a href="pages/consultas.html">Consultas</a></li>
+                <li><a href="pages/diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="pages/tratamientos.html">Tratamientos</a></li>
+                <li><a href="pages/hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="pages/reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Dashboard Principal</h1>
+                <p class="subtitle">Sistema Integral de Gestión y Análisis Hospitalario</p>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card card-blue">
+                    <div class="card-icon">P</div>
+                    <div class="card-content">
+                        <h3>Pacientes</h3>
+                        <p class="card-number" id="totalPacientes">0</p>
+                        <span class="card-label">Registrados</span>
+                    </div>
+                </div>
+                <div class="card card-green">
+                    <div class="card-icon">M</div>
+                    <div class="card-content">
+                        <h3>Médicos</h3>
+                        <p class="card-number" id="totalMedicos">0</p>
+                        <span class="card-label">Activos</span>
+                    </div>
+                </div>
+                <div class="card card-orange">
+                    <div class="card-icon">C</div>
+                    <div class="card-content">
+                        <h3>Citas</h3>
+                        <p class="card-number" id="totalCitas">0</p>
+                        <span class="card-label">Programadas</span>
+                    </div>
+                </div>
+                <div class="card card-red">
+                    <div class="card-icon">A</div>
+                    <div class="card-content">
+                        <h3>Hospitalizados</h3>
+                        <p class="card-number" id="totalHospitalizados">0</p>
+                        <span class="card-label">Activos</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-modules">
+                <h2>Acceso Rápido a Módulos</h2>
+                <div class="modules-grid">
+                    <a href="pages/pacientes.html" class="module-item">
+                        <span class="module-icon">P</span>
+                        <span class="module-name">Pacientes</span>
+                    </a>
+                    <a href="pages/medicos.html" class="module-item">
+                        <span class="module-icon">M</span>
+                        <span class="module-name">Médicos</span>
+                    </a>
+                    <a href="pages/citas.html" class="module-item">
+                        <span class="module-icon">C</span>
+                        <span class="module-name">Citas</span>
+                    </a>
+                    <a href="pages/consultas.html" class="module-item">
+                        <span class="module-icon">Q</span>
+                        <span class="module-name">Consultas</span>
+                    </a>
+                    <a href="pages/diagnosticos.html" class="module-item">
+                        <span class="module-icon">D</span>
+                        <span class="module-name">Diagnósticos</span>
+                    </a>
+                    <a href="pages/tratamientos.html" class="module-item">
+                        <span class="module-icon">T</span>
+                        <span class="module-name">Tratamientos</span>
+                    </a>
+                    <a href="pages/hospitalizacion.html" class="module-item">
+                        <span class="module-icon">H</span>
+                        <span class="module-name">Hospitalización</span>
+                    </a>
+                    <a href="pages/reportes.html" class="module-item">
+                        <span class="module-icon">R</span>
+                        <span class="module-name">Reportes</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

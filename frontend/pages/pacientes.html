@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacientes - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html" class="active">Pacientes</a></li>
+                <li><a href="medicos.html">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html">Consultas</a></li>
+                <li><a href="diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="tratamientos.html">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Gestión de Pacientes</h1>
+                <p class="subtitle">Registro, edición y administración de pacientes</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Pacientes</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-success" onclick="nuevoPaciente()">Nuevo Paciente</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Fecha Nac.</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPacientes">
+                            <tr><td colspan="5" style="text-align:center; padding: 2rem;">Cargando pacientes...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Paciente -->
+    <div id="modalPaciente" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Paciente</h3>
+                <button class="modal-close" onclick="cerrarModal('modalPaciente')">&times;</button>
+            </div>
+            <form id="formPaciente" onsubmit="event.preventDefault(); guardarPaciente();">
+                <input type="hidden" id="pacienteId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre *</label>
+                        <input type="text" id="nombre" placeholder="Ej: Juan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidos">Apellidos</label>
+                        <input type="text" id="apellidos" placeholder="Ej: Pérez">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" placeholder="ejemplo@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" placeholder="555-1234">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fecha_nacimiento">Fecha Nacimiento</label>
+                        <input type="date" id="fecha_nacimiento">
+                    </div>
+                    <div class="form-group">
+                        <label for="genero">Género</label>
+                        <select id="genero">
+                            <option value="">Seleccionar</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" placeholder="Calle, número, colonia">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipo_sangre">Tipo de Sangre</label>
+                        <select id="tipo_sangre">
+                            <option value="">Seleccionar</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alergias">Alergias</label>
+                        <input type="text" id="alergias" placeholder="Ej: Penicilina, Polen...">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="cerrarModal('modalPaciente')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

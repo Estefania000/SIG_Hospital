@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .reportes-resumen {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .resumen-item {
+            background: white;
+            padding: 1rem 0.8rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .resumen-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+        }
+        .resumen-item .numero {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        .resumen-item .label {
+            color: var(--gray-600);
+            font-size: 0.75rem;
+        }
+        .resumen-item.blue .numero { color: #0d47a1; }
+        .resumen-item.green .numero { color: #2e7d32; }
+        .resumen-item.orange .numero { color: #ef6c00; }
+        .resumen-item.red .numero { color: #c62828; }
+        .resumen-item.purple .numero { color: #6a1b9a; }
+        .resumen-item.teal .numero { color: #00838f; }
+
+        .graficas-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .grafica-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        .grafica-card:hover {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .grafica-card .titulo-grafica {
+            text-align: center;
+            color: #0d47a1;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.1rem;
+        }
+        .grafica-card .subtitulo-grafica {
+            text-align: center;
+            color: #666;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+        .grafica-card canvas {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 220px;
+            background: white;
+            border-radius: 6px;
+        }
+        .grafica-card .pie-figura {
+            font-size: 0.65rem;
+            color: #999;
+            text-align: center;
+            margin-top: 0.2rem;
+            border-top: 1px solid #eee;
+            padding-top: 0.2rem;
+        }
+        .grafica-card .conclusion-grafica {
+            background: #f0f7ff;
+            border-left: 3px solid #0d47a1;
+            padding: 0.4rem 0.8rem;
+            margin-top: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #333;
+            line-height: 1.4;
+        }
+        .grafica-card .conclusion-grafica strong {
+            color: #0d47a1;
+        }
+
+        .grafica-full {
+            grid-column: 1 / -1;
+        }
+        .grafica-half {
+            grid-column: span 1;
+        }
+
+        .reportes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .report-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .report-card h3 {
+            margin-bottom: 0.8rem;
+            color: var(--gray-700);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .conclusion-final-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-top: 1.5rem;
+            border-left: 4px solid #0d47a1;
+        }
+        .conclusion-final-card h3 {
+            color: #0d47a1;
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .conclusion-final-card p {
+            color: #444;
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        .conclusion-final-card strong {
+            color: #0d47a1;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        table thead {
+            background: var(--gray-100);
+        }
+        table th {
+            padding: 0.4rem 0.8rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--gray-700);
+            border-bottom: 2px solid var(--gray-200);
+        }
+        table td {
+            padding: 0.3rem 0.8rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+        table tbody tr:hover {
+            background: var(--primary-light);
+        }
+
+        .acciones-reportes {
+            margin-top: 1.5rem;
+            text-align: center;
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 1200px) {
+            .reportes-resumen {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        @media (max-width: 992px) {
+            .graficas-container {
+                grid-template-columns: 1fr;
+            }
+            .reportes-grid {
+                grid-template-columns: 1fr;
+            }
+            .reportes-resumen {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 480px) {
+            .reportes-resumen {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="medicos.html">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html">Consultas</a></li>
+                <li><a href="diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="tratamientos.html">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html" class="active">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Reportes y Análisis</h1>
+                <p class="subtitle">Visualización de indicadores, análisis de datos y extracción de conocimiento</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <!-- Resumen General -->
+            <div class="reportes-resumen">
+                <div class="resumen-item blue">
+                    <div class="numero" id="resumenPacientes">0</div>
+                    <div class="label">Pacientes</div>
+                </div>
+                <div class="resumen-item green">
+                    <div class="numero" id="resumenMedicos">0</div>
+                    <div class="label">Médicos</div>
+                </div>
+                <div class="resumen-item orange">
+                    <div class="numero" id="resumenCitas">0</div>
+                    <div class="label">Citas</div>
+                </div>
+                <div class="resumen-item red">
+                    <div class="numero" id="resumenHospitalizados">0</div>
+                    <div class="label">Hospitalizados</div>
+                </div>
+                <div class="resumen-item purple">
+                    <div class="numero" id="resumenDiagnosticos">0</div>
+                    <div class="label">Diagnósticos</div>
+                </div>
+                <div class="resumen-item teal">
+                    <div class="numero" id="resumenTratamientos">0</div>
+                    <div class="label">Tratamientos</div>
+                </div>
+            </div>
+
+            <!-- Gráficas -->
+            <div class="graficas-container">
+                <!-- 1. Histograma - Edades -->
+                <div class="grafica-card grafica-full">
+                    <div class="titulo-grafica">Distribución de Pacientes por Rango de Edad</div>
+                    <div class="subtitulo-grafica">Periodo Enero - Diciembre 2026</div>
+                    <canvas id="graficaHistograma" width="700" height="220"></canvas>
+                    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+                    <div class="conclusion-grafica" id="conclusionHistograma">
+                        <strong>Conclusión:</strong> Cargando análisis...
+                    </div>
+                </div>
+
+                <!-- 2. Especialidades - Barras -->
+                <div class="grafica-card grafica-half">
+                    <div class="titulo-grafica">Especialidades con Mayor Demanda</div>
+                    <div class="subtitulo-grafica">Distribución de médicos por especialidad</div>
+                    <canvas id="graficaEspecialidades" width="500" height="200"></canvas>
+                    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+                    <div class="conclusion-grafica" id="conclusionEspecialidades">
+                        <strong>Conclusión:</strong> Cargando análisis...
+                    </div>
+                </div>
+
+                <!-- 3. Diagnósticos - Barras Horizontales -->
+                <div class="grafica-card grafica-half">
+                    <div class="titulo-grafica">Frecuencia de Enfermedades</div>
+                    <div class="subtitulo-grafica">Top 5 diagnósticos más comunes</div>
+                    <canvas id="graficaDiagnosticos" width="500" height="200"></canvas>
+                    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+                    <div class="conclusion-grafica" id="conclusionDiagnosticos">
+                        <strong>Conclusión:</strong> Cargando análisis...
+                    </div>
+                </div>
+
+<!-- 4. Evolución de Citas - Líneas -->
+<div class="grafica-card grafica-full">
+    <div class="titulo-grafica">Demanda de Servicios Médicos</div>
+    <div class="subtitulo-grafica">Evolución de citas por mes - Periodo 2026</div>
+    <div class="grafica-wrapper" style="width:100%; min-height:220px; position:relative;">
+        <canvas id="graficaEvolucion" width="700" height="220"></canvas>
+    </div>
+    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+    <div class="conclusion-grafica" id="conclusionEvolucion">
+        <strong>Conclusión:</strong> Cargando análisis...
+    </div>
+</div>
+                
+
+                <!-- 5. Estados de Citas - Pastel -->
+                <div class="grafica-card grafica-half">
+                    <div class="titulo-grafica">Cancelación de Citas</div>
+                    <div class="subtitulo-grafica">Distribución por estado de cita</div>
+                    <canvas id="graficaPastel" width="500" height="200"></canvas>
+                    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+                    <div class="conclusion-grafica" id="conclusionPastel">
+                        <strong>Conclusión:</strong> Cargando análisis...
+                    </div>
+                </div>
+
+                <!-- 6. Uso de Medicamentos - Barras -->
+                <div class="grafica-card grafica-half">
+                    <div class="titulo-grafica">Uso de Medicamentos</div>
+                    <div class="subtitulo-grafica">Top 5 medicamentos más recetados</div>
+                    <canvas id="graficaMedicamentos" width="500" height="200"></canvas>
+                    <div class="pie-figura">Fuente: SIG-Hospital | Elaboración propia | UTVT</div>
+                    <div class="conclusion-grafica" id="conclusionMedicamentos">
+                        <strong>Conclusión:</strong> Cargando análisis...
+                    </div>
+                </div>
+
+
+            <!-- Tablas de Datos -->
+            <div class="reportes-grid">
+                <div class="report-card">
+                    <h3>Especialidades con Mayor Demanda</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Especialidad</th><th>Médicos</th><th>%</th></tr></thead>
+                            <tbody id="tablaEspecialidades">
+                                <tr><td colspan="3" style="text-align:center; padding: 0.8rem;">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>Diagnósticos Más Frecuentes</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Enfermedad</th><th>Frecuencia</th><th>%</th></tr></thead>
+                            <tbody id="tablaDiagnosticosPopulares">
+                                <tr><td colspan="3" style="text-align:center; padding: 0.8rem;">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>Medicamentos Más Recetados</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Medicamento</th><th>Recetas</th><th>%</th></tr></thead>
+                            <tbody id="tablaMedicamentos">
+                                <tr><td colspan="3" style="text-align:center; padding: 0.8rem;">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>Top Pacientes con Más Consultas</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Paciente</th><th>Consultas</th></tr></thead>
+                            <tbody id="tablaTopPacientes">
+                                <tr><td colspan="2" style="text-align:center; padding: 0.8rem;">Cargando...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conclusión Final -->
+            <div class="conclusion-final-card">
+                <h3>Conclusión General del Análisis</h3>
+                <p id="conclusionFinal">Cargando análisis general...</p>
+            </div>
+
+            <!-- Acciones -->
+            <div class="acciones-reportes">
+                <button class="btn btn-primary" onclick="generarResumenEjecutivo()">Generar Resumen Ejecutivo</button>
+                <button class="btn btn-success" onclick="exportarReporte()">Exportar Reporte</button>
+                <button class="btn btn-warning" onclick="cargarReportes()">Actualizar Reportes</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>

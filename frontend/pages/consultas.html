@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultas - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <style>
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .modal-close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .modal-close:hover {
+            color: #000;
+        }
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="medicos.html">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html" class="active">Consultas</a></li>
+                <li><a href="diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="tratamientos.html">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Gestión de Consultas</h1>
+                <p class="subtitle">Registro de consultas médicas y atención a pacientes</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Consultas</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-success" onclick="nuevaConsulta()">+ Nueva Consulta</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Fecha</th>
+                                <th>Diagnóstico</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaConsultas">
+                            <tr><td colspan="5" style="text-align:center;">Cargando consultas...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Consulta -->
+    <div id="modalConsulta" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nueva Consulta</h3>
+                <span class="modal-close" onclick="cerrarModal('modalConsulta')">&times;</span>
+            </div>
+            <form id="formConsulta" onsubmit="event.preventDefault(); guardarConsulta();">
+                <input type="hidden" id="consultaId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paciente_id_consulta">Paciente *</label>
+                        <input type="text" id="paciente_id_consulta" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="medico_id_consulta">Médico *</label>
+                        <input type="text" id="medico_id_consulta" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="fecha_consulta">Fecha *</label>
+                    <input type="date" id="fecha_consulta" required>
+                </div>
+                <div class="form-group">
+                    <label for="sintomas">Síntomas</label>
+                    <textarea id="sintomas" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="diagnostico_consulta">Diagnóstico *</label>
+                    <input type="text" id="diagnostico_consulta" required>
+                </div>
+                <div class="form-group">
+                    <label for="tratamiento_consulta">Tratamiento Recomendado</label>
+                    <input type="text" id="tratamiento_consulta">
+                </div>
+                <div class="form-group">
+                    <label for="observaciones">Observaciones</label>
+                    <textarea id="observaciones" rows="2"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="cerrarModal('modalConsulta')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/consultas.js"></script>
+</body>
+</html>

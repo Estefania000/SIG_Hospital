@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratamientos - SIG-Hospital</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">H</span>
+                <span class="brand-text">SIG-Hospital</span>
+                <span class="brand-sub">v1.0</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="pacientes.html">Pacientes</a></li>
+                <li><a href="medicos.html">Médicos</a></li>
+                <li><a href="citas.html">Citas</a></li>
+                <li><a href="consultas.html">Consultas</a></li>
+                <li><a href="diagnosticos.html">Diagnósticos</a></li>
+                <li><a href="tratamientos.html" class="active">Tratamientos</a></li>
+                <li><a href="hospitalizacion.html">Hospitalización</a></li>
+                <li><a href="reportes.html">Reportes</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Gestión de Tratamientos</h1>
+                <p class="subtitle">Administración de medicamentos y tratamientos médicos</p>
+            </div>
+
+            <div id="alerta" class="alert" style="display:none;"></div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Lista de Tratamientos</h2>
+                    <div class="table-actions">
+                        <button class="btn btn-success" onclick="nuevoTratamiento()">Nuevo Tratamiento</button>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paciente</th>
+                                <th>Médico</th>
+                                <th>Medicamento</th>
+                                <th>Dosis</th>
+                                <th>Inicio</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaTratamientos">
+                            <tr><td colspan="6" style="text-align:center; padding: 2rem;">Cargando tratamientos...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal para Tratamiento -->
+    <div id="modalTratamiento" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Tratamiento</h3>
+                <button class="modal-close" onclick="cerrarModal('modalTratamiento')">&times;</button>
+            </div>
+            <form id="formTratamiento" onsubmit="event.preventDefault(); guardarTratamiento();">
+                <input type="hidden" id="tratamientoId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="paciente_id_tratamiento">Paciente *</label>
+                        <select id="paciente_id_tratamiento" required>
+                            <option value="">Seleccionar paciente...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="medico_id_tratamiento">Médico *</label>
+                        <select id="medico_id_tratamiento" required>
+                            <option value="">Seleccionar médico...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="medicamento">Medicamento *</label>
+                        <input type="text" id="medicamento" required placeholder="Ej: Paracetamol">
+                    </div>
+                    <div class="form-group">
+                        <label for="dosis">Dosis</label>
+                        <input type="text" id="dosis" placeholder="Ej: 500mg cada 8h">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="duracion">Duración</label>
+                        <input type="text" id="duracion" placeholder="Ej: 7 días">
+                    </div>
+                    <div class="form-group">
+                        <label for="fecha_inicio">Fecha Inicio *</label>
+                        <input type="date" id="fecha_inicio" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fecha_fin">Fecha Fin</label>
+                    <input type="date" id="fecha_fin">
+                </div>
+                
+                <div class="form-group">
+                    <label for="observaciones_tratamiento">Observaciones</label>
+                    <textarea id="observaciones_tratamiento" rows="2" placeholder="Notas adicionales sobre el tratamiento..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn" onclick="cerrarModal('modalTratamiento')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 SIG-Hospital - Sistema Integral de Gestión Hospitalaria</p>
+            <p class="footer-sub">UTVT - Extracción del Conocimiento en Bases de Datos EMR IDGS91</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+</body>
+</html>
